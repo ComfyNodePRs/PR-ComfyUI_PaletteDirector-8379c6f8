@@ -1,0 +1,650 @@
+{
+  "id": "palette-director-flux2-example",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [80, 40],
+      "size": [360, 82],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "flux-2-klein-base-9b-fp8.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [80, 150],
+      "size": [360, 106],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [3],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_8b_fp8mixed.safetensors",
+        "flux2",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [80, 285],
+      "size": [360, 58],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [4, 5],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "LoraLoaderModelOnly",
+      "pos": [470, 40],
+      "size": [310, 82],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [2],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "palette_director_lora.safetensors",
+        1.0
+      ],
+      "title": "Load Palette LoRA"
+    },
+    {
+      "id": 5,
+      "type": "PaletteComposer",
+      "pos": [80, 410],
+      "size": [560, 520],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "palette_hex",
+          "type": "STRING",
+          "links": [6],
+          "shape": 3,
+          "slot_index": 0
+        },
+        {
+          "name": "role_hex",
+          "type": "STRING",
+          "links": [7],
+          "shape": 3,
+          "slot_index": 1
+        },
+        {
+          "name": "weights",
+          "type": "STRING",
+          "links": [8],
+          "shape": 3,
+          "slot_index": 2
+        },
+        {
+          "name": "palette_report",
+          "type": "STRING",
+          "links": null,
+          "shape": 3,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PaletteComposer"
+      },
+      "widgets_values": [
+        "{\"colors\":[{\"hex\":\"#111111\",\"weight\":0.34,\"role\":\"bg\"},{\"hex\":\"#2B2B2B\",\"weight\":0.24,\"role\":\"main\"},{\"hex\":\"#EDEDED\",\"weight\":0.18,\"role\":\"human\"},{\"hex\":\"#FF3158\",\"weight\":0.14,\"role\":\"material\"},{\"hex\":\"#13D8C8\",\"weight\":0.1,\"role\":\"accent\"}]}"
+      ],
+      "title": "Palette Composer"
+    },
+    {
+      "id": 6,
+      "type": "PaletteDirector",
+      "pos": [700, 230],
+      "size": [420, 330],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "palette_hex_input",
+          "type": "STRING",
+          "link": 6
+        },
+        {
+          "name": "role_hex_input",
+          "type": "STRING",
+          "link": 7
+        },
+        {
+          "name": "weights_input",
+          "type": "STRING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "palette_image",
+          "type": "IMAGE",
+          "links": [9],
+          "shape": 3,
+          "slot_index": 0
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [12],
+          "shape": 3,
+          "slot_index": 1
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [13],
+          "shape": 3,
+          "slot_index": 2
+        },
+        {
+          "name": "full_prompt_debug",
+          "type": "STRING",
+          "links": null,
+          "shape": 3,
+          "slot_index": 3
+        },
+        {
+          "name": "palette_report",
+          "type": "STRING",
+          "links": null,
+          "shape": 3,
+          "slot_index": 4
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PaletteDirector"
+      },
+      "widgets_values": [
+        "cinematic product photo of a futuristic sneaker on a clean studio plinth, soft studio lighting, crisp materials, premium advertising image",
+        "",
+        "#111111 #2B2B2B #EDEDED #FF3158 #13D8C8",
+        "",
+        "0.34 0.24 0.18 0.14 0.10",
+        "as_written",
+        1024
+      ],
+      "title": "Palette Director"
+    },
+    {
+      "id": 7,
+      "type": "VAEEncode",
+      "pos": [700, 630],
+      "size": [210, 46],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [10, 11],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "ReferenceLatent",
+      "pos": [960, 430],
+      "size": [220, 46],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [14],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": [],
+      "title": "Attach Palette Latent (Positive)"
+    },
+    {
+      "id": 9,
+      "type": "ReferenceLatent",
+      "pos": [960, 520],
+      "size": [220, 46],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [15],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": [],
+      "title": "Attach Palette Latent (Negative)"
+    },
+    {
+      "id": 10,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [1230, 690],
+      "size": [250, 106],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [20],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "type": "RandomNoise",
+      "pos": [1230, 180],
+      "size": [250, 58],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [16],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        104729
+      ]
+    },
+    {
+      "id": 12,
+      "type": "CFGGuider",
+      "pos": [1230, 300],
+      "size": [270, 98],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [17],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        1.0
+      ]
+    },
+    {
+      "id": 13,
+      "type": "KSamplerSelect",
+      "pos": [1230, 450],
+      "size": [250, 58],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [18],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "Flux2Scheduler",
+      "pos": [1230, 550],
+      "size": [250, 106],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [19],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Flux2Scheduler"
+      },
+      "widgets_values": [
+        8,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 15,
+      "type": "SamplerCustomAdvanced",
+      "pos": [1570, 260],
+      "size": [250, 326],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 16
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 17
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 18
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 19
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [21],
+          "shape": 3,
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null,
+          "shape": 3,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "pos": [1880, 300],
+      "size": [220, 46],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 21
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [22],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "pos": [2160, 260],
+      "size": [320, 270],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "PaletteDirector/example"
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "MODEL"],
+    [2, 4, 0, 12, 0, "MODEL"],
+    [3, 2, 0, 6, 0, "CLIP"],
+    [4, 3, 0, 7, 1, "VAE"],
+    [5, 3, 0, 16, 1, "VAE"],
+    [6, 5, 0, 6, 1, "STRING"],
+    [7, 5, 1, 6, 2, "STRING"],
+    [8, 5, 2, 6, 3, "STRING"],
+    [9, 6, 0, 7, 0, "IMAGE"],
+    [10, 7, 0, 8, 1, "LATENT"],
+    [11, 7, 0, 9, 1, "LATENT"],
+    [12, 6, 1, 8, 0, "CONDITIONING"],
+    [13, 6, 2, 9, 0, "CONDITIONING"],
+    [14, 8, 0, 12, 1, "CONDITIONING"],
+    [15, 9, 0, 12, 2, "CONDITIONING"],
+    [16, 11, 0, 15, 0, "NOISE"],
+    [17, 12, 0, 15, 1, "GUIDER"],
+    [18, 13, 0, 15, 2, "SAMPLER"],
+    [19, 14, 0, 15, 3, "SIGMAS"],
+    [20, 10, 0, 15, 4, "LATENT"],
+    [21, 15, 0, 16, 0, "LATENT"],
+    [22, 16, 0, 17, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Palette Director conditioning",
+      "bounding": [55, 385, 1095, 565],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [0, 0]
+    }
+  },
+  "version": 0.4
+}

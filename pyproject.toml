@@ -1,0 +1,21 @@
+[project]
+name = "comfyui-palette-director"
+description = "ComfyUI nodes for palette-card image conditioning and structured palette prompts."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pillow",
+    "torch",
+]
+
+[project.urls]
+Homepage = "https://github.com/SKBv0/ComfyUI_PaletteDirector"
+Repository = "https://github.com/SKBv0/ComfyUI_PaletteDirector"
+Issues = "https://github.com/SKBv0/ComfyUI_PaletteDirector/issues"
+
+[tool.comfy]
+PublisherId = "skbv0"
+DisplayName = "Palette Director"
+Icon = ""
